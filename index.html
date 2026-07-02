@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书大数据 | 留学生行李规划器</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* 注入小红书经典的奶油肌果冻质感动画 */
+        .smooth-shadow {
+            box-shadow: 0 10px 40px -10px rgba(255, 36, 66, 0.04), 0 8px 24px -8px rgba(0, 0, 0, 0.02);
+        }
+        .smooth-shadow-hover:hover {
+            box-shadow: 0 20px 40px -8px rgba(255, 36, 66, 0.08), 0 12px 32px -6px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#FDFBF7] text-slate-800 antialiased py-12 px-4 selection:bg-[#FF2442] selection:text-white">
+    <div class="max-w-2xl mx-auto">
+        
+        <!-- 头部小红书风 Banner -->
+        <div class="text-center mb-10">
+            <span class="inline-block bg-[#FF2442]/10 text-[#FF2442] text-xs font-bold px-3 py-1.5 rounded-full mb-3 tracking-wider">🔥 DeepSeek 智能大数据全量释放版</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">🧳 留学生行李通关规划器</h1>
+            <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">已激活全词交叉检索漏斗！直接读取你庞大的小红书素材库，按真实提及频次（Weight）由高到低精准爆发出货！</p>
+        </div>
+
+        <!-- 进度条（奶乎乎胶囊样式） -->
+        <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 mb-8 smooth-shadow border border-[#FF2442]/5">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-500 mb-2 px-1">
+                <span class="flex items-center gap-1">📋 避坑问卷进度</span>
+                <span id="progress-text" class="text-[#FF2442] bg-[#FF2442]/5 px-2 py-0.5 rounded-md">0 / 16</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3 p-0.5">
+                <div id="progress-bar" class="bg-gradient-to-r from-[#FF2442] to-[#FF6B8B] h-2 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- 问卷题目容器 -->
+        <div id="questions-container" class="space-y-8"></div>
+
+        <!-- 提交区域 -->
+        <div class="mt-12 text-center" id="submit-section">
+            <button id="submit-btn" disabled class="w-full md:w-auto px-10 py-4 rounded-2xl text-white font-bold text-md bg-slate-300 shadow-lg cursor-not-allowed transition-all duration-300">
+                请先填完所有宝藏题目 (0/16)
+            </button>
+        </div>
+
+        <!-- 动态生成的行李清单结果容器（手账风格） -->
+        <div id="result-container" class="mt-16 hidden space-y-8">
+            <div class="relative py-4">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t-2 border-dashed border-slate-200"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span class="bg-[#FDFBF7] px-4 text-sm font-bold text-slate-400">✨ 智能大数据提炼完毕 ✨</span>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <h2 class="text-2xl font-black text-slate-900 mb-1">🎀 你的专属大数据不踩雷行李单 🎀</h2>
+                <p class="text-xs text-slate-400">打包行李时直接在方框打钩，括号内为小红书全网提及热度频次</p>
+            </div>
+            
+            <!-- 分类渲染区域 -->
+            <div id="luggage-categories" class="space-y-6"></div>
+        </div>
+    </div>
+
+    <script>
+        // 全局动态知识库变量
+        let DEEPSEEK_KNOWLEDGE_BASE = [];
+
+        // 16 道全量核心问题数据
+        const luggageData = [
+          {"id": 1, "question": "你的留学目的地国家/地区是？", "options": [{"id": "1a", "label": "美国/加拿大"}, {"id": "1b", "label": "英国/欧洲"}, {"id": "1c", "label": "澳大利亚/新西兰"}, {"id": "1d", "label": "亚洲国家（日韩新等）"}]},
+          {"id": 2, "question": "你留学城市的平均气温范围是？", "options": [{"id": "2a", "label": "寒冷为主（冬季零下10°C以下）"}, {"id": "2b", "label": "温带四季分明（0-30°C）"}, {"id": "2c", "label": "温暖/亚热带（很少低于0°C）"}, {"id": "2d", "label": "热带/全年炎热（25°C以上）"}]},
+          {"id": 3, "question": "你的住宿类型是？", "options": [{"id": "3a", "label": "学校宿舍（含基本家具）"}, {"id": "3b", "label": "校外合租公寓/House"}, {"id": "3c", "label": "寄宿家庭"}, {"id": "3d", "label": "独自租房（Studio/一居室）"}]},
+          {"id": 4, "question": "你的航班托运行李额度是？", "options": [{"id": "4a", "label": "2个23kg托运行李箱 + 1个登机箱"}, {"id": "4b", "label": "1个23kg托运行李箱 + 1个登机箱"}, {"id": "4c", "label": "2个32kg托运行李箱（商务/头等舱）"}, {"id": "4d", "label": "仅1个登机箱（廉航/无托运）"}]},
+          {"id": 5, "question": "你的性别是？", "options": [{"id": "5a", "label": "男性"}, {"id": "5b", "label": "女性"}, {"id": "5c", "label": "其他/不愿透露"}]},
+          {"id": 6, "question": "你计划首次带多少现金/旅行支票？", "options": [{"id": "6a", "label": "500美元以下"}, {"id": "6b", "label": "500-2000美元"}, {"id": "6c", "label": "2000-5000美元"}, {"id": "6d", "label": "5000美元以上或旅行支票"}]},
+          {"id": 7, "question": "你是否有特殊的用药需求？", "options": [{"id": "7a", "label": "需要长期服用处方药（>3个月）"}, {"id": "7b", "label": "需要少量常备非处方药（感冒/过敏等）"}, {"id": "7c", "label": "不需要带药，当地购买"}, {"id": "7d", "label": "需要携带中药/中成药"}]},
+          {"id": 8, "question": "你戴眼镜/隐形眼镜吗？", "options": [{"id": "8a", "label": "戴框架眼镜，需备用"}, {"id": "8b", "label": "戴隐形眼镜，需带足护理液"}, {"id": "8c", "label": "两者都需要"}, {"id": "8d", "label": "不戴眼镜/视力正常"}]},
+          {"id": 9, "question": "你的饮食习惯偏向？", "options": [{"id": "9a", "label": "中餐为主，需要较多中国调料/食材"}, {"id": "9b", "label": "中西结合，容易适应当地饮食"}, {"id": "9c", "label": "素食/清真/其他特殊饮食要求"}, {"id": "9d", "label": "完全接受当地饮食，不带食品"}]},
+          {"id": 10, "question": "你最常用的电子设备是？", "options": [{"id": "10a", "label": "笔记本电脑 + 手机 + 平板"}, {"id": "10b", "label": "笔记本电脑 + 手机"}, {"id": "10c", "label": "手机 + 平板（不带笔记本）"}, {"id": "10d", "label": "需要带台式机/游戏主机/专业设备"}]},
+          {"id": 11, "question": "你预计在留学期间是否会频繁搬家？", "options": [{"id": "11a", "label": "不会，住同一地点超过1年"}, {"id": "11b", "label": "每学期/每半年可能搬家"}, {"id": "11c", "label": "不确定，视情况而定"}]},
+          {"id": 12, "question": "你的衣着风格偏向？", "options": [{"id": "12a", "label": "休闲日常（T恤/卫衣/牛仔裤）"}, {"id": "12b", "label": "正式/商务（需要西装/礼服）"}, {"id": "12c", "label": "运动户外（运动装备多）"}, {"id": "12d", "label": "混搭风/时尚潮流"}]},
+          {"id": 13, "question": "你是否有特别在意的个人护理用品？", "options": [{"id": "13a", "label": "需要带国产日系/韩系护肤品/化妆品"}, {"id": "13b", "label": "用欧美品牌，当地可买"}, {"id": "13c", "label": "极简护肤，带旅行装即可"}, {"id": "13d", "label": "需要特殊工具（如直发夹/剃须刀等）"}]},
+          {"id": 14, "question": "你出国前是否已购买当地保险？", "options": [{"id": "14a", "label": "已购买学校保险/当地保险"}, {"id": "14b", "label": "购买了商业旅游/留学保险"}, {"id": "14c", "label": "还没买，计划到当地再买"}, {"id": "14d", "label": "不确定是否需要保险"}]},
+          {"id": 15, "question": "你预期会在留学期间进行哪些活动？", "options": [{"id": "15a", "label": "学习/泡图书馆为主"}, {"id": "15b", "label": "运动健身/户外活动"}, {"id": "15c", "label": "社交派对/文化活动"}, {"id": "15d", "label": "打工兼职/实习"}]},
+          {"id": 16, "question": "你对行李重量的偏好是？", "options": [{"id": "16a", "label": "尽量精简，只带必需品（<15kg）"}, {"id": "16b", "label": "适度携带，平衡舒适与便利（15-25kg）"}, {"id": "16c", "label": "尽量多带，减少当地购买（>25kg）"}]}
+        ];
+
+        const answers = {};
+        const container = document.getElementById('questions-container');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // 异步加载 DeepSeek 清洗完毕的 JSON 知识库大文件
+        async function loadKnowledgeBase() {
+            try {
+                const response = await fetch('cleaned_knowledge_base.json');
+                if (!response.ok) throw new Error('未找到清洗后的知识库大文件');
+                DEEPSEEK_KNOWLEDGE_BASE = await response.json();
+                console.log(`✅ 成功注入数据源！共读取了 ${DEEPSEEK_KNOWLEDGE_BASE.length} 条大数据独立单品。`);
+            } catch (error) {
+                console.warn('⚠️ 未成功读取到本地的 cleaned_knowledge_base.json，加载预设演示数据:', error);
+                // 兜底假数据，防止大文件未洗完时网页白屏
+                DEEPSEEK_KNOWLEDGE_BASE = [
+                    { "item": "随身透明文件袋", "category": "证件文件", "reason": "放护照、签证页和重要打印件，过海关要当场翻出来的，千万别放托运箱！", "weight": 99 },
+                    { "item": "防风防水带抽绳冲锋衣", "category": "服饰鞋帽", "reason": "那边的雨是横着下的，妖风能刮烂90%的雨伞，当地人基本全靠冲锋衣帽子一拉。", "weight": 85 },
+                    { "item": "魔方多功能插线板", "category": "数码电器", "reason": "老校舍插头巨少且远，带一个国内插线板接上转换头，能给手机电脑平板同时续命。", "weight": 78 }
+                ];
+            }
+        }
+
+        // 动态生成极致美观的单选按钮卡片
+        luggageData.forEach(q => {
+            const qDiv = document.createElement('div');
+            qDiv.className = "bg-white rounded-2xl p-6 border border-slate-100 smooth-shadow transition-all duration-300";
+            qDiv.innerHTML = `<h3 class="text-md font-extrabold text-slate-800 mb-4 flex items-center gap-2"><span class="text-[#FF2442]">#</span> ${q.question}</h3>`;
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+            
+            q.options.forEach(opt => {
+                const label = document.createElement('label');
+                label.id = `label-${q.id}-${opt.id}`;
+                label.className = "flex items-center p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 hover:border-slate-300 smooth-shadow-hover transition-all duration-300 transform hover:-translate-y-0.5";
+                label.innerHTML = `
+                    <input type="radio" name="q-${q.id}" value="${opt.id}" class="w-4 h-4 text-[#FF2442] border-slate-300 focus:ring-[#FF2442]" onclick="selectOption(${q.id}, '${opt.id}')">
+                    <span class="ml-3 text-slate-600 font-medium text-sm">${opt.label}</span>
+                `;
+                optionsDiv.appendChild(label);
+            });
+            qDiv.appendChild(optionsDiv);
+            container.appendChild(qDiv);
+        });
+
+        // 选中选项的交互控制层
+        window.selectOption = (qId, optId) => {
+            answers[qId] = optId;
+            
+            luggageData.find(q => q.id === qId).options.forEach(opt => {
+                const lbl = document.getElementById(`label-${qId}-${opt.id}`);
+                const input = lbl.querySelector('input');
+                if (opt.id === optId) {
+                    input.checked = true;
+                    lbl.className = "flex items-center p-3.5 rounded-xl border-2 border-[#FF2442] bg-[#FF2442]/5 shadow-sm cursor-pointer transition-all duration-300 transform scale-[1.01]";
+                    lbl.querySelector('span').className = "ml-3 text-[#FF2442] font-bold text-sm";
+                } else {
+                    lbl.className = "flex items-center p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 hover:border-slate-300 transition-all duration-300";
+                    lbl.querySelector('span').className = "ml-3 text-slate-600 font-medium text-sm";
+                }
+            });
+
+            const answeredCount = Object.keys(answers).length;
+            const percent = (answeredCount / 16) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-text').innerText = `${answeredCount} / 16`;
+
+            if (answeredCount === 16) {
+                submitBtn.disabled = false;
+                submitBtn.className = "w-full md:w-auto px-12 py-4 rounded-2xl text-white font-extrabold text-lg bg-gradient-to-r from-[#FF2442] to-[#FF5A75] hover:opacity-95 shadow-md shadow-[#FF2442]/20 hover:shadow-lg cursor-pointer transition-all duration-300 transform hover:-translate-y-1 active:scale-95";
+                submitBtn.innerText = "✨ 生成我的高颜值避坑行李清单";
+            } else {
+                submitBtn.innerText = `请完成所有题目 (${answeredCount}/16)`;
+            }
+        };
+
+        // 核心：全新工业级模糊交叉数据漏斗
+        function generateFilteredLuggage() {
+            const report = {
+                "📂 证件文件与核心通关": [],
+                "🔌 数码电器与充电续命": [],
+                "👕 服饰鞋帽抗寒防雨": [],
+                "💊 医疗保健常备药品": [],
+                "🛁 生活个护日用精选": [],
+                "🍱 海外中国胃调料厨房": []
+            };
+
+            // 1. 抓取用户的画像特征
+            const country = answers[1];     
+            const weather = answers[2];     
+            const stayType = answers[3];    
+            const luggageLimit = answers[4];
+            const gender = answers[5];      
+            const cash = answers[6];        
+            const useDrug = answers[7];     
+            const isGlasses = answers[8];   
+            const eatHabit = answers[9];    
+            const styleId = answers[12];    
+            const careId = answers[13];     
+
+            // 2. 建立宏大的“小红书大数据模糊语义矩阵”
+            const searchContext = [];
+
+            if (country === "1a") searchContext.push("美国", "加拿大", "北美", "美标", "I-20", "i20", "奥特莱斯", "亚米", "Costco");
+            if (country === "1b") searchContext.push("英国", "欧洲", "英标", "CAS", "伦敦", "腐国", "Boots", "Tesco", "中超", "玛莎");
+            if (country === "1c") searchContext.push("澳洲", "澳大利亚", "新西兰", "澳标", "COE", "悉尼", "墨尔本", "Coles", "Woolworths");
+            if (country === "1d") searchContext.push("亚洲", "日韩", "日本", "韩国", "新加坡");
+
+            if (weather === "2a") searchContext.push("羽绒服", "大衣", "加绒", "加厚", "暖气", "雪", "寒冷", "抗寒", "手套", "围巾");
+            if (weather === "2d" || weather === "2c") searchContext.push("短袖", "防晒", "泳衣", "夏", "炎热", "短裤", "墨镜");
+
+            if (stayType === "3a" || stayType === "3c") searchContext.push("宿舍", "学生公寓", "寄宿", "床单", "被套", "单人床");
+            if (stayType === "3b" || stayType === "3d") searchContext.push("租房", "合租", "House", "Studio", "菜刀", "滤水壶", "路由器");
+
+            if (gender === "5b") searchContext.push("女生", "姨妈巾", "美瞳", "化妆", "护肤", "发夹", "发圈", "卸妆");
+            if (gender === "5a") searchContext.push("男生", "剃须刀", "刮胡刀", "发蜡");
+
+            if (useDrug !== "7c") searchContext.push("药", "感冒", "布洛芬", "消炎", "拉肚子", "胃药", "黄连素", "过敏", "创可贴", "体温计");
+            if (useDrug === "7a" || useDrug === "7d") searchContext.push("处方", "诊断书", "中药", "中成药");
+
+            if (isGlasses !== "8d") {
+                if (isGlasses === "8a" || isGlasses === "8c") searchContext.push("眼镜", "验光", "镜框", "框架");
+                if (isGlasses === "8b" || isGlasses === "8c") searchContext.push("隐形", "美瞳", "护理液", "日抛", "月抛");
+            }
+
+            if (eatHabit === "9a" || eatHabit === "9c") searchContext.push("中餐", "中国胃", "电煮锅", "调料", "老干妈", "火锅", "底料", "筷子", "十三香", "螺蛳粉");
+            if (styleId === "12b") searchContext.push("正装", "西装", "礼服", "衬衫", "皮鞋", "Presentation");
+            if (careId === "13a" || careId === "13d") searchContext.push("日系", "韩系", "国产", "国货", "直发夹", "卷发棒", "吹风机");
+
+            // 3. 扫荡加载进来的全量大文件
+            DEEPSEEK_KNOWLEDGE_BASE.forEach(dataItem => {
+                const name = dataItem.item || dataItem.name || "";
+                const reason = dataItem.reason || "";
+                const weight = parseInt(dataItem.weight) || 1;
+                const aiCategory = dataItem.category || "其他";
+
+                // 分类标准化归纳
+                let targetCategory = "🛁 生活个护日用精选";
+                if (aiCategory.includes("证件") || aiCategory.includes("文件")) targetCategory = "📂 证件文件与核心通关";
+                else if (aiCategory.includes("数码") || aiCategory.includes("电器") || aiCategory.includes("插头") || aiCategory.includes("电")) targetCategory = "🔌 数码电器与充电续命";
+                else if (aiCategory.includes("服饰") || aiCategory.includes("鞋") || aiCategory.includes("衣服") || aiCategory.includes("穿")) targetCategory = "👕 服饰鞋帽抗寒防雨";
+                else if (aiCategory.includes("药") || aiCategory.includes("医") || aiCategory.includes("健")) targetCategory = "💊 医疗保健常备药品";
+                else if (aiCategory.includes("厨") || aiCategory.includes("调料") || aiCategory.includes("食") || aiCategory.includes("锅")) targetCategory = "🍱 海外中国胃调料厨房";
+
+                let isMatch = false;
+
+                // 漏斗规则 A：如果在你的素材大文件里提及热度极高（权重大于等于25），说明是留学生刚需公约数，无视问卷直接爆出！
+                if (weight >= 25) {
+                    isMatch = true;
+                }
+
+                // 漏斗规则 B：如果名字或理由里，命中了上面模糊矩阵中的任意一个关键字
+                if (!isMatch) {
+                    for (let kw of searchContext) {
+                        if (name.includes(kw) || reason.includes(kw)) {
+                            isMatch = true;
+                            break; 
+                        }
+                    }
+                }
+
+                // 命中入库
+                if (isMatch && name) {
+                    // 去重检查
+                    if (!report[targetCategory].some(existing => existing.name === name)) {
+                        report[targetCategory].push({ name, reason, weight });
+                    }
+                }
+            });
+
+            return report;
+        }
+
+        // 结果渲染引擎
+        submitBtn.onclick = () => {
+            const finalReport = generateFilteredLuggage();
+            const categoriesContainer = document.getElementById('luggage-categories');
+            categoriesContainer.innerHTML = ''; 
+
+            let hasData = false;
+
+            Object.keys(finalReport).forEach(catName => {
+                const items = finalReport[catName];
+                if (items.length === 0) return;
+                hasData = true;
+
+                // 分类内部按小红书提及度（weight）进行降序排序，热度最高的排在最上面
+                items.sort((a, b) => b.weight - a.weight);
+
+                const catDiv = document.createElement('div');
+                catDiv.className = "bg-white rounded-2xl border border-slate-100 p-6 smooth-shadow transition-all duration-300";
+                
+                let itemsHTML = `<h3 class="text-sm font-black text-[#FF2442] tracking-wider mb-4 border-b border-slate-100 pb-3 flex items-center gap-2">✨ ${catName}</h3><div class="space-y-4">`;
+                
+                items.forEach((item, index) => {
+                    const uniqueId = `item-${catName.replace(/\s+/g, '')}-${index}`;
+                    itemsHTML += `
+                        <div class="flex items-start group">
+                            <div class="flex items-center h-5">
+                                <input type="checkbox" id="${uniqueId}" class="w-4 h-4 text-[#FF2442] border-slate-300 rounded focus:ring-[#FF2442] cursor-pointer accent-[#FF2442]">
+                            </div>
+                            <div class="ml-3.5">
+                                <label for="${uniqueId}" class="text-sm font-bold text-slate-800 cursor-pointer group-hover:text-[#FF2442] transition-colors duration-200">${item.name} <span class="text-xs text-[#FF2442]/60 font-normal">🔥 热度:${item.weight}</span></label>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100/50">${item.reason}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                itemsHTML += '</div>';
+                catDiv.innerHTML = itemsHTML;
+                categoriesContainer.appendChild(catDiv);
+            });
+
+            if (!hasData) {
+                categoriesContainer.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">大数据的筛选漏斗未捕捉到匹配项，看来你可以轻松上阵啦！</p>`;
+            }
+
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // 页面初始化自动加载本地 JSON
+        window.onload = loadKnowledgeBase;
+    </script>
+</body>
+</html>

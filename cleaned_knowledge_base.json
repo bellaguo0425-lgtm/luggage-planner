@@ -1,0 +1,998 @@
+[
+  {
+    "item": "眼镜",
+    "category": "个护日常",
+    "reason": "国外配镜贵且麻烦，建议国内配好备用镜，别指望临时买便宜货。",
+    "weight": 38
+  },
+  {
+    "item": "隐形眼镜",
+    "category": "个护日常",
+    "reason": "国外买隐形眼镜需要处方，国内多囤几副省心省钱。",
+    "weight": 34
+  },
+  {
+    "item": "转换插头",
+    "category": "数码电器",
+    "reason": "英标插头可直接充电？别信！13A转换头才安全，国内买更靠谱。",
+    "weight": 33
+  },
+  {
+    "item": "电煮锅",
+    "category": "厨房调料",
+    "reason": "一人食神器，国外难买且贵，国内带个小的不占地方。",
+    "weight": 27
+  },
+  {
+    "item": "插线板",
+    "category": "数码电器",
+    "reason": "带一个够用，但别买英转中款，直接买英标插线板更安全。",
+    "weight": 26
+  },
+  {
+    "item": "药品",
+    "category": "医药健康",
+    "reason": "美国海关严查药品，尤其是处方药和冷藏药，建议带原包装和医生处方，否则可能被扣或罚款。",
+    "weight": 21
+  },
+  {
+    "item": "常备药",
+    "category": "医药健康",
+    "reason": "国外看病贵又慢，小病自己搞定，别指望校医室。",
+    "weight": 20
+  },
+  {
+    "item": "空调扇",
+    "category": "数码电器",
+    "reason": "国外电压不同且运费贵，当地买更划算，别折腾了。",
+    "weight": 10
+  },
+  {
+    "item": "亚洲皮肤适用护肤品",
+    "category": "个护日常",
+    "reason": "欧美护肤品易致敏，带自己用惯的国货最稳。",
+    "weight": 9
+  },
+  {
+    "item": "羽绒服",
+    "category": "服饰鞋帽",
+    "reason": "英国冬天湿冷，羽绒服不如冲锋衣实用，别带太厚的",
+    "weight": 8
+  },
+  {
+    "item": "中国调料",
+    "category": "厨房调料",
+    "reason": "海外中超贵且不全，自带常用调料能续命中国胃，省下大笔冤枉钱。",
+    "weight": 8
+  },
+  {
+    "item": "护照",
+    "category": "证件文件",
+    "reason": "没护照你连飞机都上不去，别问为什么，问就是血泪教训。",
+    "weight": 7
+  },
+  {
+    "item": "签证",
+    "category": "证件文件",
+    "reason": "签证过期或丢失，直接遣返，别指望补办来得及。",
+    "weight": 7
+  },
+  {
+    "item": "录取通知书",
+    "category": "证件文件",
+    "reason": "海关可能会查，电子版也行，但纸质版更保险。",
+    "weight": 7
+  },
+  {
+    "item": "身份证",
+    "category": "证件文件",
+    "reason": "国内转机或办事可能用，但国外基本废纸",
+    "weight": 7
+  },
+  {
+    "item": "手机",
+    "category": "数码电器",
+    "reason": "海关会查手机记录，微信聊天可能被遣返。",
+    "weight": 7
+  },
+  {
+    "item": "笔记本电脑",
+    "category": "数码电器",
+    "reason": "写作业必备，国外买可能更贵且没中文系统。",
+    "weight": 7
+  },
+  {
+    "item": "充电宝",
+    "category": "数码电器",
+    "reason": "国外充电宝贵且难买，带个2万毫安够用。",
+    "weight": 7
+  },
+  {
+    "item": "插排",
+    "category": "数码电器",
+    "reason": "一个转换插头不够用，带个插排解决所有。",
+    "weight": 7
+  },
+  {
+    "item": "数据线",
+    "category": "数码电器",
+    "reason": "多带几根，国外数据线质量差还贵。",
+    "weight": 7
+  },
+  {
+    "item": "耳机",
+    "category": "数码电器",
+    "reason": "降噪耳机长途飞行必备，图书馆学习也安静。",
+    "weight": 7
+  },
+  {
+    "item": "雨伞",
+    "category": "个护日常",
+    "reason": "国外雨伞贵且质量差，带一把结实的。",
+    "weight": 7
+  },
+  {
+    "item": "针线包",
+    "category": "个护日常",
+    "reason": "衣服破了能救急，国外买一套够你吃顿好的。",
+    "weight": 7
+  },
+  {
+    "item": "火锅底料",
+    "category": "厨房调料",
+    "reason": "中国胃的救命稻草，中超卖得贵还难吃。",
+    "weight": 7
+  },
+  {
+    "item": "方便面",
+    "category": "厨房调料",
+    "reason": "熬夜赶due神器，国外味道不对。",
+    "weight": 7
+  },
+  {
+    "item": "创可贴",
+    "category": "医药健康",
+    "reason": "小伤口必备，国外买也便宜但带点方便。",
+    "weight": 7
+  },
+  {
+    "item": "体温计",
+    "category": "医药健康",
+    "reason": "发烧了得知道度数，国外买可能不习惯。",
+    "weight": 7
+  },
+  {
+    "item": "证件照",
+    "category": "证件文件",
+    "reason": "国外拍又贵又丑，多带几版一寸两寸。",
+    "weight": 6
+  },
+  {
+    "item": "信用卡",
+    "category": "证件文件",
+    "reason": "国外办卡慢，带张Visa/Mastercard应急。",
+    "weight": 6
+  },
+  {
+    "item": "相机",
+    "category": "数码电器",
+    "reason": "记录留学生活，但别带太多镜头占地方。",
+    "weight": 6
+  },
+  {
+    "item": "U盘",
+    "category": "数码电器",
+    "reason": "交作业打印文件必备，国外贵得离谱。",
+    "weight": 6
+  },
+  {
+    "item": "拖鞋",
+    "category": "服饰鞋帽",
+    "reason": "国外拖鞋又贵又难穿，带一双舒服的。",
+    "weight": 6
+  },
+  {
+    "item": "指甲刀",
+    "category": "个护日常",
+    "reason": "小东西但国外难买，不带指甲长到飞起。",
+    "weight": 6
+  },
+  {
+    "item": "保温杯",
+    "category": "厨房调料",
+    "reason": "国外热水难找，保温杯喝热水必备。",
+    "weight": 6
+  },
+  {
+    "item": "口罩",
+    "category": "医药健康",
+    "reason": "流感季或坐飞机用，国外贵且质量参差。",
+    "weight": 6
+  },
+  {
+    "item": "行李海运服务",
+    "category": "其他",
+    "reason": "海运便宜但慢，适合寄不急需的衣物书籍，别寄贵重物品。",
+    "weight": 6
+  },
+  {
+    "item": "现金",
+    "category": "证件文件",
+    "reason": "带点美元现金，小费或应急用，别超过1万美金。",
+    "weight": 5
+  },
+  {
+    "item": "鞋子",
+    "category": "服饰鞋帽",
+    "reason": "运动鞋必备，国外走路多，皮鞋少带。",
+    "weight": 5
+  },
+  {
+    "item": "内衣裤",
+    "category": "服饰鞋帽",
+    "reason": "贴身衣物多带，国外尺码可能不合适。",
+    "weight": 5
+  },
+  {
+    "item": "袜子",
+    "category": "服饰鞋帽",
+    "reason": "国外袜子贵，多带几双纯棉的。",
+    "weight": 5
+  },
+  {
+    "item": "护肤品",
+    "category": "个护日常",
+    "reason": "带常用品牌，国外可能买不到或贵。",
+    "weight": 5
+  },
+  {
+    "item": "化妆品",
+    "category": "个护日常",
+    "reason": "欧美品牌国外买更便宜，国货带点。",
+    "weight": 5
+  },
+  {
+    "item": "洗漱用品",
+    "category": "个护日常",
+    "reason": "带旅行装过渡，国外超市买也方便。",
+    "weight": 5
+  },
+  {
+    "item": "卫生巾",
+    "category": "个护日常",
+    "reason": "国外卫生巾贵且不好用，带够前几个月的。",
+    "weight": 5
+  },
+  {
+    "item": "正装",
+    "category": "服饰鞋帽",
+    "reason": "面试或正式场合用，国外买不合身还贵。",
+    "weight": 5
+  },
+  {
+    "item": "毛巾",
+    "category": "个护日常",
+    "reason": "压缩毛巾省空间，或者带一条。",
+    "weight": 5
+  },
+  {
+    "item": "辣椒油",
+    "category": "厨房调料",
+    "reason": "中超辣椒油又贵又难吃？自己带一瓶，续命神器。",
+    "weight": 5
+  },
+  {
+    "item": "辣椒酱",
+    "category": "厨房调料",
+    "reason": "老干妈不够？盒马辣椒酱才是隐藏王者，带它。",
+    "weight": 5
+  },
+  {
+    "item": "驾照",
+    "category": "证件文件",
+    "reason": "有些国家认中国驾照翻译件，开车党必带。",
+    "weight": 4
+  },
+  {
+    "item": "平板电脑",
+    "category": "数码电器",
+    "reason": "看课件记笔记神器，轻便好用。",
+    "weight": 4
+  },
+  {
+    "item": "移动硬盘",
+    "category": "数码电器",
+    "reason": "备份重要资料，电脑坏了不慌。",
+    "weight": 4
+  },
+  {
+    "item": "床上用品",
+    "category": "个护日常",
+    "reason": "国外尺寸不同，带一套四件套够用。",
+    "weight": 4
+  },
+  {
+    "item": "电饭煲",
+    "category": "厨房调料",
+    "reason": "国外又贵功能又少，带个小的能煮饭煲汤。",
+    "weight": 4
+  },
+  {
+    "item": "常用药",
+    "category": "医药健康",
+    "reason": "感冒药、止痛药、消炎药，国外看病慢且贵。",
+    "weight": 4
+  },
+  {
+    "item": "眼药水",
+    "category": "医药健康",
+    "reason": "盯屏幕眼睛干，国外买贵还没清凉感。",
+    "weight": 4
+  },
+  {
+    "item": "老干妈",
+    "category": "厨房调料",
+    "reason": "中国胃救星，国外中超贵且味道不对。",
+    "weight": 4
+  },
+  {
+    "item": "感冒药",
+    "category": "医药健康",
+    "reason": "国外感冒药贵且效果不同，带点常用药。",
+    "weight": 4
+  },
+  {
+    "item": "雨衣",
+    "category": "服饰鞋帽",
+    "reason": "英国妖风下伞根本撑不住，雨衣才是真·保命神器。",
+    "weight": 4
+  },
+  {
+    "item": "防水冲锋衣",
+    "category": "服饰鞋帽",
+    "reason": "防风防雨还保暖，白崖冻成狗的教训。",
+    "weight": 4
+  },
+  {
+    "item": "防水鞋",
+    "category": "服饰鞋帽",
+    "reason": "英国多雨，普通鞋秒变水鞋，防水鞋必备。",
+    "weight": 4
+  },
+  {
+    "item": "中餐调料",
+    "category": "厨房调料",
+    "reason": "国外中超调料贵到哭，自己带点基础款，省钱又对味。",
+    "weight": 4
+  },
+  {
+    "item": "衣服",
+    "category": "服饰鞋帽",
+    "reason": "带当季几套就行，国外打折季买更香。",
+    "weight": 3
+  },
+  {
+    "item": "退烧药",
+    "category": "医药健康",
+    "reason": "布洛芬必备，国外买需处方。",
+    "weight": 3
+  },
+  {
+    "item": "睡衣",
+    "category": "服饰鞋帽",
+    "reason": "带两套舒服的，国外买也不贵。",
+    "weight": 3
+  },
+  {
+    "item": "过敏药",
+    "category": "医药健康",
+    "reason": "过敏体质必带，国外开药麻烦",
+    "weight": 3
+  },
+  {
+    "item": "零食",
+    "category": "厨房调料",
+    "reason": "国外零食吃不惯？带点国内零食，解馋又抗饿。",
+    "weight": 3
+  },
+  {
+    "item": "立式空调",
+    "category": "数码电器",
+    "reason": "大件运费比物品贵，国外租房还不让装，纯属浪费钱。",
+    "weight": 3
+  },
+  {
+    "item": "移动空调",
+    "category": "数码电器",
+    "reason": "体积大运费高，国外买同款还保修，别自找麻烦。",
+    "weight": 3
+  },
+  {
+    "item": "雨靴",
+    "category": "服饰鞋帽",
+    "reason": "英国多雨，雨靴是刚需，当地买便宜又实用，别从国内背",
+    "weight": 3
+  },
+  {
+    "item": "围巾帽子手套",
+    "category": "服饰鞋帽",
+    "reason": "寒冷地区必备，国外买也行。",
+    "weight": 2
+  },
+  {
+    "item": "毛巾浴巾",
+    "category": "个护日常",
+    "reason": "国外贵，而且刚落地没时间买。",
+    "weight": 2
+  },
+  {
+    "item": "调料",
+    "category": "厨房调料",
+    "reason": "带常用调料，国外中超贵。",
+    "weight": 2
+  },
+  {
+    "item": "筷子",
+    "category": "厨房调料",
+    "reason": "国外难买，带几双不占地方",
+    "weight": 2
+  },
+  {
+    "item": "冲锋衣",
+    "category": "服饰鞋帽",
+    "reason": "防风防雨还耐脏，户外课和日常都能穿。",
+    "weight": 2
+  },
+  {
+    "item": "运动鞋",
+    "category": "服饰鞋帽",
+    "reason": "走路多，一双好鞋比什么都重要。",
+    "weight": 2
+  },
+  {
+    "item": "调味料",
+    "category": "厨房调料",
+    "reason": "花椒八角等，国外难买且贵。",
+    "weight": 2
+  },
+  {
+    "item": "消炎药",
+    "category": "医药健康",
+    "reason": "头孢等抗生素国外管制严，带点备用。",
+    "weight": 2
+  },
+  {
+    "item": "帽子",
+    "category": "服饰鞋帽",
+    "reason": "防晒或凹造型，但别带太多",
+    "weight": 2
+  },
+  {
+    "item": "围巾",
+    "category": "服饰鞋帽",
+    "reason": "冬天防风，还能当装饰。",
+    "weight": 2
+  },
+  {
+    "item": "防晒霜",
+    "category": "个护日常",
+    "reason": "国外防晒霜可能不防晒黑，带日韩系。",
+    "weight": 2
+  },
+  {
+    "item": "茶叶",
+    "category": "厨房调料",
+    "reason": "爱喝茶的必带，国外贵且选择少。",
+    "weight": 2
+  },
+  {
+    "item": "止痛药",
+    "category": "医药健康",
+    "reason": "痛经、头痛，布洛芬yyds",
+    "weight": 2
+  },
+  {
+    "item": "肠胃药",
+    "category": "医药健康",
+    "reason": "水土不服拉肚子，蒙脱石散yyds。",
+    "weight": 2
+  },
+  {
+    "item": "衣物",
+    "category": "服饰鞋帽",
+    "reason": "带当季几件就行，国外打折季买更划算。",
+    "weight": 2
+  },
+  {
+    "item": "调料包",
+    "category": "厨房调料",
+    "reason": "老干妈、酱油等，中超价格翻倍。",
+    "weight": 2
+  },
+  {
+    "item": "冷藏药品",
+    "category": "医药健康",
+    "reason": "冷藏药品需专业包装，否则海关可能扣留，建议用冰袋和保温箱，并提前申报。",
+    "weight": 2
+  },
+  {
+    "item": "手机壳",
+    "category": "数码电器",
+    "reason": "国外手机壳又贵又丑，多带几个不亏。",
+    "weight": 1
+  },
+  {
+    "item": "手机膜",
+    "category": "数码电器",
+    "reason": "贴膜手艺国内练好，国外贴一次肉疼。",
+    "weight": 1
+  },
+  {
+    "item": "秋衣秋裤",
+    "category": "服饰鞋帽",
+    "reason": "欧洲冬天没暖气，秋裤是救命神器。",
+    "weight": 1
+  },
+  {
+    "item": "美瞳",
+    "category": "个护日常",
+    "reason": "国外美瞳选择少，带够一年的量。",
+    "weight": 1
+  },
+  {
+    "item": "洗漱包",
+    "category": "个护日常",
+    "reason": "旅行和日常都用，带一个分装瓶。",
+    "weight": 1
+  },
+  {
+    "item": "驾照及翻译件",
+    "category": "证件文件",
+    "reason": "想租车自驾？没翻译件等于白搭",
+    "weight": 1
+  },
+  {
+    "item": "浴巾",
+    "category": "个护日常",
+    "reason": "占地方，建议当地买",
+    "weight": 1
+  },
+  {
+    "item": "牙刷",
+    "category": "个护日常",
+    "reason": "电动牙刷带一个，手动当地买",
+    "weight": 1
+  },
+  {
+    "item": "牙膏",
+    "category": "个护日常",
+    "reason": "带一支，别囤",
+    "weight": 1
+  },
+  {
+    "item": "洗发水",
+    "category": "个护日常",
+    "reason": "带小样，当地买大瓶",
+    "weight": 1
+  },
+  {
+    "item": "沐浴露",
+    "category": "个护日常",
+    "reason": "同上，别傻傻背大瓶",
+    "weight": 1
+  },
+  {
+    "item": "纸巾",
+    "category": "个护日常",
+    "reason": "带一包路上用，当地买",
+    "weight": 1
+  },
+  {
+    "item": "湿巾",
+    "category": "个护日常",
+    "reason": "吃饭擦手、擦桌子，实用",
+    "weight": 1
+  },
+  {
+    "item": "挖耳勺",
+    "category": "个护日常",
+    "reason": "国外没这玩意儿，带一个",
+    "weight": 1
+  },
+  {
+    "item": "梳子",
+    "category": "个护日常",
+    "reason": "带一把，别占地方",
+    "weight": 1
+  },
+  {
+    "item": "镜子",
+    "category": "个护日常",
+    "reason": "宿舍可能有，但小镜子不占地方",
+    "weight": 1
+  },
+  {
+    "item": "水杯",
+    "category": "个护日常",
+    "reason": "日常喝水，带一个",
+    "weight": 1
+  },
+  {
+    "item": "饭盒",
+    "category": "个护日常",
+    "reason": "带饭去学校，省钱又健康",
+    "weight": 1
+  },
+  {
+    "item": "餐具",
+    "category": "个护日常",
+    "reason": "筷子勺子带一套，国外难买",
+    "weight": 1
+  },
+  {
+    "item": "保鲜袋",
+    "category": "个护日常",
+    "reason": "装食物、分装行李，万能",
+    "weight": 1
+  },
+  {
+    "item": "垃圾袋",
+    "category": "个护日常",
+    "reason": "国外垃圾袋贵，带一卷",
+    "weight": 1
+  },
+  {
+    "item": "洗衣袋",
+    "category": "个护日常",
+    "reason": "保护衣服，洗衣机里不缠绕",
+    "weight": 1
+  },
+  {
+    "item": "衣架",
+    "category": "个护日常",
+    "reason": "带几个，到了再买",
+    "weight": 1
+  },
+  {
+    "item": "晾衣绳",
+    "category": "个护日常",
+    "reason": "宿舍没阳台？晾衣绳救命",
+    "weight": 1
+  },
+  {
+    "item": "小锁",
+    "category": "个护日常",
+    "reason": "锁行李箱或柜子，安全",
+    "weight": 1
+  },
+  {
+    "item": "挂钩",
+    "category": "个护日常",
+    "reason": "挂衣服、包包，实用",
+    "weight": 1
+  },
+  {
+    "item": "收纳袋",
+    "category": "个护日常",
+    "reason": "分类行李，找东西方便",
+    "weight": 1
+  },
+  {
+    "item": "压缩袋",
+    "category": "个护日常",
+    "reason": "羽绒服、被子一压缩，省一半空间",
+    "weight": 1
+  },
+  {
+    "item": "眼罩",
+    "category": "个护日常",
+    "reason": "飞机上、宿舍里，遮光好眠",
+    "weight": 1
+  },
+  {
+    "item": "耳塞",
+    "category": "个护日常",
+    "reason": "隔音神器，宿舍必备",
+    "weight": 1
+  },
+  {
+    "item": "U型枕",
+    "category": "个护日常",
+    "reason": "长途飞机救命，但占地方",
+    "weight": 1
+  },
+  {
+    "item": "酱油",
+    "category": "厨房调料",
+    "reason": "亚洲超市有，但贵，带小瓶",
+    "weight": 1
+  },
+  {
+    "item": "醋",
+    "category": "厨房调料",
+    "reason": "同上，带小瓶",
+    "weight": 1
+  },
+  {
+    "item": "蚝油",
+    "category": "厨房调料",
+    "reason": "做菜必备，亚洲超市有",
+    "weight": 1
+  },
+  {
+    "item": "料酒",
+    "category": "厨房调料",
+    "reason": "去腥，可用红酒代替",
+    "weight": 1
+  },
+  {
+    "item": "花椒",
+    "category": "厨房调料",
+    "reason": "国外难买，带一小包",
+    "weight": 1
+  },
+  {
+    "item": "干辣椒",
+    "category": "厨房调料",
+    "reason": "爱吃辣必带，国外辣椒不辣",
+    "weight": 1
+  },
+  {
+    "item": "八角",
+    "category": "厨房调料",
+    "reason": "卤肉必备，带一点",
+    "weight": 1
+  },
+  {
+    "item": "桂皮",
+    "category": "厨房调料",
+    "reason": "同上",
+    "weight": 1
+  },
+  {
+    "item": "香叶",
+    "category": "厨房调料",
+    "reason": "同上",
+    "weight": 1
+  },
+  {
+    "item": "孜然",
+    "category": "厨房调料",
+    "reason": "烧烤必备，带一小袋",
+    "weight": 1
+  },
+  {
+    "item": "芝麻酱",
+    "category": "厨房调料",
+    "reason": "火锅蘸料，但重，慎带",
+    "weight": 1
+  },
+  {
+    "item": "辣条",
+    "category": "厨房调料",
+    "reason": "零食解馋，但别带太多",
+    "weight": 1
+  },
+  {
+    "item": "碘伏棉签",
+    "category": "医药健康",
+    "reason": "消毒方便，比酒精温和",
+    "weight": 1
+  },
+  {
+    "item": "维生素",
+    "category": "医药健康",
+    "reason": "国外蔬菜少，补维生素",
+    "weight": 1
+  },
+  {
+    "item": "清凉油",
+    "category": "医药健康",
+    "reason": "蚊子叮、头晕，万能",
+    "weight": 1
+  },
+  {
+    "item": "风油精",
+    "category": "医药健康",
+    "reason": "同上，提神醒脑",
+    "weight": 1
+  },
+  {
+    "item": "安睡裤",
+    "category": "个护日常",
+    "reason": "国外不好买，带几包应急。",
+    "weight": 1
+  },
+  {
+    "item": "I-20",
+    "category": "证件文件",
+    "reason": "美国留学必备，丢了补办麻烦到哭。",
+    "weight": 1
+  },
+  {
+    "item": "娃娃",
+    "category": "服饰鞋帽",
+    "reason": "带太多娃娃过海关可能被卡，还占地方，不如当地买。",
+    "weight": 1
+  },
+  {
+    "item": "液体",
+    "category": "个护日常",
+    "reason": "香港机场液体超100ml必须托运，忘托运直接扔，血亏。",
+    "weight": 1
+  },
+  {
+    "item": "纪念品",
+    "category": "服饰鞋帽",
+    "reason": "别买太多纪念品，占箱子还落灰，不如拍照留念。",
+    "weight": 1
+  },
+  {
+    "item": "托运安检不过的物品",
+    "category": "个护日常",
+    "reason": "某些物品（如充电宝）不能托运，提前查好，别到安检才傻眼。",
+    "weight": 1
+  },
+  {
+    "item": "户外家具",
+    "category": "服饰鞋帽",
+    "reason": "运费比家具贵，当地买选择多还包安装，别折腾。",
+    "weight": 1
+  },
+  {
+    "item": "行李箱",
+    "category": "服饰鞋帽",
+    "reason": "抠搜留子必备，轻便耐造，别买花里胡哨的，能装才是王道。",
+    "weight": 1
+  },
+  {
+    "item": "行李空运服务",
+    "category": "其他",
+    "reason": "空运快但贵，适合紧急文件或小件，大件不划算。",
+    "weight": 1
+  },
+  {
+    "item": "违禁药品",
+    "category": "医药健康",
+    "reason": "含麻黄碱等成分的药品千万别带，海关严查。",
+    "weight": 1
+  },
+  {
+    "item": "肉类制品",
+    "category": "厨房调料",
+    "reason": "肉干、火腿等肉类制品严禁入境，查到没收罚款。",
+    "weight": 1
+  },
+  {
+    "item": "植物种子",
+    "category": "厨房调料",
+    "reason": "种子、植物等可能携带病虫害，海关禁止。",
+    "weight": 1
+  },
+  {
+    "item": "盗版光盘",
+    "category": "数码电器",
+    "reason": "盗版光盘属违禁品，海关查获会没收。",
+    "weight": 1
+  },
+  {
+    "item": "动漫徽章",
+    "category": "个护日常",
+    "reason": "有案底再带动漫徽章会被海关查获。",
+    "weight": 1
+  },
+  {
+    "item": "唱片",
+    "category": "数码电器",
+    "reason": "唱片可能涉及版权问题，海关严查。",
+    "weight": 1
+  },
+  {
+    "item": "活体动物",
+    "category": "个护日常",
+    "reason": "乌龟等活体动物不能带，闯关失败。",
+    "weight": 1
+  },
+  {
+    "item": "大量化妆品",
+    "category": "个护日常",
+    "reason": "超量化妆品可能被认定为代购，海关查扣。",
+    "weight": 1
+  },
+  {
+    "item": "淫秽物品",
+    "category": "个护日常",
+    "reason": "本子等淫秽物品被海关查到社死现场。",
+    "weight": 1
+  },
+  {
+    "item": "木炭",
+    "category": "厨房调料",
+    "reason": "木炭属违禁品，大量携带可能触犯刑法。",
+    "weight": 1
+  },
+  {
+    "item": "熊掌",
+    "category": "个护日常",
+    "reason": "熊掌等野生动物制品严禁携带。",
+    "weight": 1
+  },
+  {
+    "item": "保暖内衣",
+    "category": "服饰鞋帽",
+    "reason": "室内暖气足但出门冷，叠穿神器。",
+    "weight": 1
+  },
+  {
+    "item": "围巾手套帽子",
+    "category": "服饰鞋帽",
+    "reason": "欧洲风大，不戴耳朵冻掉。",
+    "weight": 1
+  },
+  {
+    "item": "内衣袜子",
+    "category": "服饰鞋帽",
+    "reason": "多带，国外尺码诡异且贵。",
+    "weight": 1
+  },
+  {
+    "item": "洗漱用品旅行装",
+    "category": "个护日常",
+    "reason": "落地当晚就要用，别指望超市还开着。",
+    "weight": 1
+  },
+  {
+    "item": "I-20表格",
+    "category": "证件文件",
+    "reason": "美国留学必备，没有它海关都过不了，打印三份备用。",
+    "weight": 1
+  },
+  {
+    "item": "指甲剪",
+    "category": "个护日常",
+    "reason": "小东西但国外难买，带一个。",
+    "weight": 1
+  },
+  {
+    "item": "香飘飘奶茶",
+    "category": "厨房调料",
+    "reason": "带八十杯？你是去留学还是去开奶茶店？",
+    "weight": 1
+  },
+  {
+    "item": "日用品中英对照清单",
+    "category": "个护日常",
+    "reason": "提前熟悉英文名，超市购物不抓瞎。",
+    "weight": 1
+  },
+  {
+    "item": "手帐用品",
+    "category": "个护日常",
+    "reason": "手帐er的命根子，国外买不到心仪的。",
+    "weight": 1
+  },
+  {
+    "item": "防盗用品",
+    "category": "个护日常",
+    "reason": "英国小偷多，防盗包、锁必备。",
+    "weight": 1
+  },
+  {
+    "item": "转换器",
+    "category": "数码电器",
+    "reason": "澳洲插座是八字形，国内两脚插头直接能用，别买转换器浪费钱。",
+    "weight": 1
+  },
+  {
+    "item": "螺蛳粉",
+    "category": "厨房调料",
+    "reason": "海关不扣但室友会跑，建议落地再买，别带。",
+    "weight": 1
+  },
+  {
+    "item": "蘸料",
+    "category": "厨房调料",
+    "reason": "万能蘸料公式学起来，室友求着要教程。",
+    "weight": 1
+  }
+]
